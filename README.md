@@ -9,6 +9,8 @@ matches `album/photo-2026.jpg`:
 **/photo-%r{[0-9]{4}}.jpg
 ```
 
+[Try globlike in your browser](https://pmarreck.github.io/globlike/README.html) · [Build the C example](https://pmarreck.github.io/globlike/README.html#c)
+
 The sibling `glob` CLI uses this library as its matcher. PCRE2 is a pinned
 transitive dependency. Version 0.4.0 adds C ABI v1 without changing the Zig API
 or pattern grammar; see the [standalone C example](examples/match.c) and

@@ -12,6 +12,21 @@ pub fn build(b: *std.Build) void {
     lib.linkLibrary(pcre);
     lib.addIncludePath(pcre.getEmittedIncludeTree());
     lib.link_libc = true;
+    if (b.option(bool, "demo", "Build the browser matcher") orelse false) {
+        const demo = b.addExecutable(.{ .name = "matcher", .root_module = b.createModule(.{
+            .root_source_file = b.path("src/demo.zig"),
+            .target = target,
+            .optimize = optimize,
+            .strip = true,
+            .imports = &.{.{ .name = "globlike", .module = lib }},
+        }) });
+        demo.entry = .disabled;
+        demo.rdynamic = true;
+        demo.stack_size = 1024 * 1024;
+        demo.max_memory = 16 * 1024 * 1024;
+        b.installArtifact(demo);
+        return;
+    }
     const abi = b.createModule(.{
         .root_source_file = b.path("src/c_api.zig"),
         .target = target,

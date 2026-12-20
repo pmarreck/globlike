@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="DejaVu Sans">
+<rect width="1200" height="630" fill="#191d25"/>
+<path transform="translate(150 162) scale(1.6)" stroke="#ff632e" stroke-width="14" d="M0 -40V40M-40 0H40M-28 -28L28 28M-28 28L28 -28"/>
+<text fill="#fff7ed" x="246" y="208" font-size="134" font-weight="bold" letter-spacing="-8">globlike</text>
+<text fill="#fff7ed" x="86" y="360" font-size="60">Globs with inline regex</text>
+<text fill="#ff9361" x="86" y="505" font-size="56" font-family="DejaVu Sans Mono">**/photo-%r{[0-9]{4}}.jpg</text>
+</svg>
