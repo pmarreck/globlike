@@ -1,8 +1,18 @@
 # globlike
 
-A portable Zig pattern library for paths, with inline PCRE2 expressions and
-structured diagnostics. PCRE2 is a pinned transitive dependency; applications
-import the `globlike` module. RotShield and dirtree adoption is in progress.
+Match paths with ordinary globs, extended globs, and inline regex in one portable
+library. Applications can import the Zig module or link the [public C API](docs/c-api.md),
+with typed errors distinct from ordinary misses. For example, this pattern
+matches `album/photo-2026.jpg`:
+
+```text
+**/photo-%r{[0-9]{4}}.jpg
+```
+
+The sibling `glob` CLI uses this library as its matcher. PCRE2 is a pinned
+transitive dependency. Version 0.4.0 adds C ABI v1 without changing the Zig API
+or pattern grammar; see the [standalone C example](examples/match.c) and
+[build/link instructions](docs/c-api.md).
 
 [![Mechatron Prime CI](https://img.shields.io/endpoint?url=https%3A%2F%2Fthelio-nixos.tail66c90.ts.net%2Fbadges%2Fgloblike.json&style=for-the-badge)](https://thelio-nixos.tail66c90.ts.net/mechatron-prime/)
 
@@ -162,8 +172,10 @@ traversal, brace expansion, command execution, and presentation; it consumes
 
 ## Development
 
-Run `./test` for the complete suite in ReleaseSafe and `./build` for the
-ReleaseFast library build. Both use Nix and pinned Zig 0.16.0 from zig-overlay.
+Run `./test` for the ReleaseSafe Zig suites and the standalone C acceptance
+check against the installed ReleaseFast library. `./build` installs that
+library, its public header, and the C example. Both use Nix and pinned Zig
+0.16.0 from zig-overlay.
 
 Seven initial tests failed against a stub before implementation. The suite
 also checks all allocation-failure points on successful and malformed input,

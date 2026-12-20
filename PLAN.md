@@ -5,7 +5,7 @@ Historical completions: [docs/PLAN_LOG.md](docs/PLAN_LOG.md). Current context: [
 ## Integration
 
 - [ ] Reconcile RotShield and dirtree adoption with the settled language contract, keeping path and basename policy explicit.
-- [ ] Add a C API when a concrete consumer requires it.
+- [x] Expose and verify a versioned C ABI with opaque patterns and installed-artifact C tests for glob consumers (impact: 10, exposure: 5, upfront: 5, carrying: 3, id: 01a294089cf87a07ac17be24500731c9, context: docs/plan_context/c-api.md, done: 2026-12-20T10:29:03.304157201-05:00)
 
 ## Recent completion
 
